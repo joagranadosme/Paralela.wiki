@@ -5,10 +5,10 @@ Aquí encontrará un tutorial paso a paso de cómo se creó el proyecto, cómo s
 ***
 
 ## Herramientas y configuración
+Explicación de que dependencias se usaron y como instalarlas, [aquí]().
 
-Antes de ejecutar cualquier desarrollo, se deben instalar algunas dependencias con las cuales trabaja el proyecto.
+## POSIX
 
-**1. OpenCv**
+## OpenMP
 
-La instalación de Opencv para el manejo de imágenes se hizo siguiendo el siguiente [tutorial](https://www.youtube.com/watch?v=2Pboq2LFoaI).
-
+## CUDA
