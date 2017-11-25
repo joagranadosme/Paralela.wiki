@@ -4,7 +4,7 @@ Aquí encontrará un tutorial paso a paso de cómo se creó el proyecto, cómo s
 
 ***
 
-## [Herramientas y configuración](www.google.com)
+## [Herramientas y configuración](/Herramientas-y-configuración)
 Explicación de que dependencias se usaron y como instalarlas.
 
 ## POSIX
