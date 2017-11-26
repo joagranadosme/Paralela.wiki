@@ -22,4 +22,4 @@ omp_set_num_threads(num_threads);
 }
 ```
 
-4. Una vez finalizada la sección `#pragma`, todos los hilos han finalizado. Entonces ya se puede escribir la imagen con el efecto borroso.
+4. Una vez finalizada la sección `#pragma`, todos los hilos han finalizado. Por esto, ya se puede escribir la imagen con el efecto borroso sin temor a que un hilo continúe ejecutándose.
