@@ -1,1 +1,1 @@
-Código disponible en [blureffect.cpp](https://github.com/joagranadosme/Paralela/blob/master)
+Código disponible [aquí](https://github.com/joagranadosme/Paralela)
