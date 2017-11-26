@@ -53,7 +53,7 @@ int cal_intensity(int x, int y, int k, int c){
 
 3. Se repite el proceso para cada pixel de la imagen. Para esto, se crea una función que dado el índice del hilo, este se encarga de realizar el proceso anterior para cada pixel de la región que le corresponda.
 
-```
+```c++
 void blur_thread(int ir, int fr){
 	for(int i=ir; i<fr; i++)
 		for(int j=0; j<width; j++)
