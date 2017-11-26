@@ -12,14 +12,14 @@ Para ejecutar el algoritmo usando hilos POSIX, se realizó el siguiente procedim
 thread m_threads[num_threads];
 ```
 
-2. Lanzar el número de hilos y ejecutar la función `blur_thread` previamente vista para cada uno de ellos.
+3. Lanzar el número de hilos y ejecutar la función `blur_thread` previamente vista para cada uno de ellos.
 
 ```c++
 for(int i=0; i<num_threads; i++)
 		m_threads[i] = thread(blur_thread, i*(height/num_threads), (i+1)*(height/num_threads));
 ```
 
-3. Esperar que todos los hilos finalicen para guardar la imagen con el efecto borroso.
+4. Esperar que todos los hilos finalicen para guardar la imagen con el efecto borroso.
 
 ```c++
 for(int i=0; i<num_threads; i++)
