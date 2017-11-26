@@ -24,19 +24,19 @@ for(int i=0; i<width; i++){
 3. Una vez configurada la imagen, procedemos a separar espacio en la GPU para el arreglo que acabamos de crear, y para el arreglo que contendrá la imagen con el efecto borroso.
 
 ```c++
-	int *d_image = NULL;
-	err = cudaMalloc((void **)&d_image, size);
-	if(err != cudaSuccess){
-		cout<<"Error separando espacio imagen normal en GPU "<<cudaGetErrorString(err)<<endl;
-		return -1;
-	}
+int *d_image = NULL;
+err = cudaMalloc((void **)&d_image, size);
+if(err != cudaSuccess){
+	cout<<"Error separando espacio imagen normal en GPU "<<cudaGetErrorString(err)<<endl;
+	return -1;
+}
 
-	int *d_blur = NULL;
-	err = cudaMalloc((void **)&d_blur, size);
-	if(err != cudaSuccess){
-		cout<<"Error separando espacio imagen difuminada en GPU "<<cudaGetErrorString(err)<<endl;
-		return -1;
-	}
+int *d_blur = NULL;
+err = cudaMalloc((void **)&d_blur, size);
+if(err != cudaSuccess){
+	cout<<"Error separando espacio imagen difuminada en GPU "<<cudaGetErrorString(err)<<endl;
+	return -1;
+}
 ```
 
 4. Copiamos el arreglo que contiene nuestra imagen desde la CPU a la GPU.
@@ -62,6 +62,48 @@ blur_thread<<<blocksPerGrid, num_threads>>>(d_image, width, height, kernel_size,
 err = cudaGetLastError();
 if (err != cudaSuccess){
 	cout<<"Fallo al lanzar Kerndel de GPU "<<cudaGetErrorString(err)<<endl;
+	return -1;
+}
+```
+
+7. Copiamos los resultados de la GPU a la CPU.
+
+```c++
+cout<<"Copiando datos desde la GPU a CPU."<<endl;
+err = cudaMemcpy(h_blur, d_blur, size, cudaMemcpyDeviceToHost);
+if (err != cudaSuccess){
+	cout<<"Error copiando desde GPU a CPU "<<cudaGetErrorString(err)<<endl;
+	return -1;
+}
+```
+
+8. Convertimos el `ìnt` de los resultados y lo transformamos a tres `unsigned char` de la imagen.
+
+```c++
+aux = 0;
+for(int i=0; i<width; i++){
+	for(int j=0; j<height; j++){
+		blur_image.at<Vec3b>(j,i)[0] = (unsigned char)((h_blur[aux]) % 1000);
+		blur_image.at<Vec3b>(j,i)[1] = (unsigned char)((h_blur[aux]/1000) % 1000);
+		blur_image.at<Vec3b>(j,i)[2] = (unsigned char)((h_blur[aux]/1000000) % 1000);
+		aux++;
+	}
+}
+imwrite("blur_image.jpg", blur_image);
+```
+
+9. Y liberamos espacio en la memoria de la GPU.
+
+```c++
+err = cudaFree(d_image);
+if (err != cudaSuccess){
+        cout<<"Error liberando memoria de imagen normal "<<cudaGetErrorString(err)<<endl;
+	return -1;
+}
+
+err = cudaFree(d_blur);
+if (err != cudaSuccess){
+        cout<<"Error liberando memoria de imagen difuminada "<<cudaGetErrorString(err)<<endl;
 	return -1;
 }
 ```
