@@ -1,0 +1,1 @@
+Código disponible en [blureffect.cpp](https://github.com/joagranadosme/Paralela/blob/master/Practica1/blureffect.cpp)
