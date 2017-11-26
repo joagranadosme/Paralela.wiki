@@ -30,3 +30,11 @@ El algoritmo para realizar el efecto borroso de una imagen se hace de la siguien
 2. Se realiza un promedio entre el valor de cada canal (rojo, azul y verde) y se asigna este valor el pixel ubicado en el centro del Kernel.
 
 3. Se repite el proceso para cada pixel en la imagen.
+
+## Paralelismo
+
+Para paralelizar el algoritmo de efecto borroso en una imagen, se divide la imagen horizontalmente entre el número de hilos que se vayan a lanzar, como se muestra en la imagen.
+
+![Sección crítica](https://github.com/joagranadosme/Paralela/blob/master/Images/seccion.PNG)
+
+Cada hilo se encarga de la división que le corresponde.
